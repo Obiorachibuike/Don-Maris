@@ -13,7 +13,10 @@ type AnimatedSectionProps = {
 
 export function AnimatedSection({ children, className, delay = 'delay-0' }: AnimatedSectionProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const isIntersecting = useIntersectionObserver(ref, { threshold: 0.1, triggerOnce: true });
+  // threshold must be 0: with any higher ratio a section taller than
+  // viewport/ration (e.g. the 11k-px product grid) can never trigger,
+  // leaving it stuck at opacity-0 forever.
+  const isIntersecting = useIntersectionObserver(ref, { threshold: 0, triggerOnce: true });
 
   return (
     <div

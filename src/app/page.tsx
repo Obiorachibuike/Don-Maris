@@ -25,19 +25,19 @@ export default function Home() {
   const testimonials = [
     {
       name: "Sarah J.",
-      avatar: "https://placehold.co/100x100.png",
+      avatar: "/api/ph/100x100.png",
       rating: 5,
       quote: "The quality of the accessories from Don Maris is unmatched. My phone case is not only stylish but has survived several drops without a scratch!"
     },
     {
       name: "Michael B.",
-      avatar: "https://placehold.co/100x100.png",
+      avatar: "/api/ph/100x100.png",
       rating: 5,
       quote: "Finally, a one-stop shop for everything I need for my phone. The AI recommender is a genius feature that helped me find the perfect charger."
     },
     {
       name: "Emily K.",
-      avatar: "https://placehold.co/100x100.png",
+      avatar: "/api/ph/100x100.png",
       rating: 5,
       quote: "Fast shipping and fantastic customer service. The team was so helpful when I had a question about a product. Highly recommend!"
     }
@@ -98,7 +98,7 @@ export default function Home() {
       <div className="w-full lg:w-1/2 flex justify-center relative">
         <div className="w-[90%] sm:w-[80%] md:w-[70%] lg:w-full h-64 sm:h-72 md:h-96 lg:h-[480px] relative">
           <Image
-            src="https://placehold.co/700x500.png"
+            src="/api/ph/700x500.png"
             alt="Assortment of phone accessories"
             fill
             priority

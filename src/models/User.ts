@@ -66,7 +66,7 @@ const UserSchema = new mongoose.Schema<UserType>({
   },
   avatar: {
     type: String,
-    default: 'https://placehold.co/100x100.png'
+    default: '/api/ph/100x100.png'
   },
   ledgerBalance: {
       type: Number,

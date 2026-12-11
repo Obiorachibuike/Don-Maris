@@ -166,15 +166,27 @@ export default function ContactPage() {
           <h2 className="text-3xl font-bold font-headline text-center mb-8">Find Us Here</h2>
           <Card>
             <CardContent className="p-0 rounded-lg overflow-hidden">
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.636912328669!2d3.267853674992222!3d6.440902893551525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b879c5a536979%3A0x28639e7284f603a1!2sA137%20Alaba%20International%20Market%20Rd%2C%20Ojo%20102113%2C%20Lagos!5e0!3m2!1sen!2sng!4v1720542566738!5m2!1sen!2sng"
-                width="100%"
-                height="450"
-                style={{ border: 0 }}
-                allowFullScreen={true}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
+              <div className="relative h-[450px] w-full bg-[linear-gradient(135deg,#FAF8ED_0%,#F5F3FF_100%)] flex flex-col items-center justify-center text-center px-6">
+                <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(#E5E7EB_1px,transparent_1px),linear-gradient(90deg,#E5E7EB_1px,transparent_1px)] [background-size:40px_40px]" />
+                <div className="relative flex flex-col items-center gap-4">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/20 text-primary">
+                    <MapPin className="h-8 w-8" />
+                  </span>
+                  <div>
+                    <p className="text-xl font-semibold font-headline">A137 Alaba International Market Rd</p>
+                    <p className="text-muted-foreground">Ojo, Lagos 102113, Lagos, Nigeria</p>
+                  </div>
+                  <Button asChild variant="outline">
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=A137+Alaba+International+Market+Rd,+Ojo,+Lagos,+Nigeria"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open in Google Maps
+                    </a>
+                  </Button>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </section>

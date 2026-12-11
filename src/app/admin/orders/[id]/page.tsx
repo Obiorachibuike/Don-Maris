@@ -83,7 +83,7 @@ export default function OrderDetailsPage() {
         const product = products.find(p => p.id === item.productId);
         return {
             ...item,
-            product: product || { name: 'Unknown Product', images: ['https://placehold.co/100x100.png'], price: 0 }
+            product: product || { name: 'Unknown Product', images: ['/api/ph/100x100.png'], price: 0 }
         };
     });
 

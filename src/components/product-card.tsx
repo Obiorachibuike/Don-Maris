@@ -55,7 +55,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <CardHeader className="p-0">
             <div className="aspect-square relative overflow-hidden">
               <Image
-                src={product.images[0] || 'https://placehold.co/600x600.png'}
+                src={product.images[0] || '/api/ph/600x600.png'}
                 alt={product.name}
                 fill
                 className="object-contain transition-transform duration-500 ease-in-out group-hover:scale-105"

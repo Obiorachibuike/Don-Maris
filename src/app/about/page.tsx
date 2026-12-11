@@ -17,17 +17,17 @@ export default function AboutPage() {
 
   const sliderImages = [
     {
-        src: "https://placehold.co/600x400.png",
+        src: "/api/ph/600x400.png",
         alt: "Don Maris team working",
         "data-ai-hint": "team collaboration"
     },
     {
-        src: "https://placehold.co/600x400.png",
+        src: "/api/ph/600x400.png",
         alt: "Close-up of a high-quality phone case",
         "data-ai-hint": "phone case"
     },
     {
-        src: "https://placehold.co/600x400.png",
+        src: "/api/ph/600x400.png",
         alt: "Modern workshop with repair tools",
         "data-ai-hint": "modern workshop"
     }

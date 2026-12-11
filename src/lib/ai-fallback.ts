@@ -12,7 +12,7 @@ import type { Product } from '@/lib/types';
 const money = (n: number) => `₦${Number(n).toLocaleString()}`;
 
 const formatProduct = (p: Product) =>
-  `- **${p.name}** (${p.brand}) — ${money(p.price)}${p.stock > 0 ? '' : ' — out of stock'}. ${p.description}`;
+  `- ${p.name} (${p.brand}) — ${money(p.price)}${p.stock > 0 ? '' : ' — out of stock'}. ${p.description}`;
 
 function scoreProduct(p: Product, model: string): number {
   const modelTokens = model.toLowerCase().split(/[\s\-/,]+/).filter((t) => t.length > 1);
@@ -46,7 +46,7 @@ export async function fallbackRecommendations(input: {
 
   const lines: string[] = [];
   lines.push(
-    `Here are the best in-stock **${input.productType}** options for a **${input.phoneModel}** from our catalogue:`
+    `Here are the best in-stock ${input.productType} options for a ${input.phoneModel} from our catalogue:`
   );
   lines.push('');
   if (picked.length === 0) {
@@ -92,7 +92,7 @@ export async function fallbackChat(input: {
   if (wantsGreeting && question.length < 30) {
     return {
       response: product
-        ? `Hello! I'm the Don Maris assistant. I can tell you about the **${product.name}** you're viewing — its price, stock, compatibility — or recommend similar parts. What would you like to know?`
+        ? `Hello! I'm the Don Maris assistant. I can tell you about the ${product.name} you're viewing — its price, stock, compatibility — or recommend similar parts. What would you like to know?`
         : `Hello! I'm the Don Maris assistant. I can help you find parts, check prices and stock, or explain shipping and returns. What are you looking for today?`,
     };
   }
@@ -102,7 +102,7 @@ export async function fallbackChat(input: {
     if (pool.length > 0) {
       return {
         response: [
-          product ? `Great question! Based on the **${product.name}**, here are similar in-stock picks:` : 'Here are some popular in-stock picks:',
+          product ? `Great question! Based on the ${product.name}, here are similar in-stock picks:` : 'Here are some popular in-stock picks:',
           '',
           ...pool.map(formatProduct),
           '',
@@ -113,48 +113,48 @@ export async function fallbackChat(input: {
   }
 
   if (product && wantsPrice) {
-    return { response: `The **${product.name}** costs **${money(product.price)}**.` };
+    return { response: `The ${product.name} costs ${money(product.price)}.` };
   }
 
   if (product && wantsStock) {
     return {
       response:
         product.stock > 0
-          ? `Yes — the **${product.name}** is in stock (${product.stock} unit${product.stock === 1 ? '' : 's'} available).`
-          : `The **${product.name}** is currently out of stock. Check the products page for similar alternatives.`,
+          ? `Yes — the ${product.name} is in stock (${product.stock} unit${product.stock === 1 ? '' : 's'} available).`
+          : `The ${product.name} is currently out of stock. Check the products page for similar alternatives.`,
     };
   }
 
   if (wantsShipping) {
     return {
       response:
-        'We ship across Nigeria (Waybill) and you can also pick up at the market. Full details — including timelines and costs — are on our [Shipping page](/shipping).',
+        'We ship across Nigeria (Waybill) and you can also pick up at the market. Full details — including timelines and costs — are on our Shipping page (/shipping).',
     };
   }
 
   if (wantsReturns) {
     return {
       response:
-        'Returns and exchanges are handled within our return window — see the [Returns page](/returns) for the full policy, or contact support and we\'ll sort it out.',
+        'Returns and exchanges are handled within our return window — see the Returns page (/returns) for the full policy, or contact support and we\'ll sort it out.',
     };
   }
 
   if (wantsContact) {
     return {
       response:
-        'You can reach us through the [Contact page](/contact), by WhatsApp from any product page, or by email — we\'re happy to help with compatibility questions and orders.',
+        'You can reach us through the Contact page (/contact), by WhatsApp from any product page, or by email — we\'re happy to help with compatibility questions and orders.',
     };
   }
 
   if (product) {
     return {
       response: [
-        `Here are the details for the **${product.name}**:`,
+        `Here are the details for the ${product.name}:`,
         '',
-        `- **Price:** ${money(product.price)}`,
-        `- **Brand:** ${product.brand} · **Type:** ${product.type}`,
-        `- **Stock:** ${product.stock > 0 ? `${product.stock} available` : 'out of stock'}`,
-        `- **Rating:** ${product.rating?.toFixed?.(1) ?? product.rating}/5`,
+        `- Price: ${money(product.price)}`,
+        `- Brand: ${product.brand} · Type: ${product.type}`,
+        `- Stock: ${product.stock > 0 ? `${product.stock} available` : 'out of stock'}`,
+        `- Rating: ${product.rating?.toFixed?.(1) ?? product.rating}/5`,
         '',
         product.description,
         '',
