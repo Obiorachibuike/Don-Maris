@@ -208,8 +208,19 @@ export const sendEmail = async ({ request, email, emailType, userId, password, o
             html: emailTemplate(userName, title, content, ctaLink, ctaText),
         };
 
-        const mailresponse = await transport.sendMail(mailOptions);
-        return mailresponse;
+        try {
+            const mailresponse = await transport.sendMail(mailOptions);
+            return mailresponse;
+        } catch (sendError: any) {
+            // SMTP may be unreachable (offline/dev environments). Never let
+            // email delivery break the calling flow — log the link instead so
+            // verification/reset remain usable from the server console.
+            console.warn(`[mailer] Email delivery failed for ${emailType} to ${email}: ${sendError.message}`);
+            if (ctaLink) {
+                console.warn(`[mailer] ${emailType} link (valid in-app): ${ctaLink}`);
+            }
+            return null;
+        }
 
     } catch (error: any) {
         throw new Error(error.message);

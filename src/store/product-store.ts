@@ -15,6 +15,7 @@ interface ProductState {
   isLoading: boolean;
   error: string | null;
   fetchProducts: () => Promise<void>;
+  getProductById: (productId: string) => Product | undefined;
   addProduct: (product: Omit<Product, 'id' | 'rating' | 'reviews' | 'dateAdded' | 'totalSales'>) => Promise<void>;
   editProduct: (productId: string, updatedData: Partial<Omit<Product, 'id' | 'rating' | 'reviews' | 'dateAdded'>>) => Promise<void>;
   deleteProduct: (productId: string) => Promise<void>;
@@ -71,6 +72,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
   trending: [],
   isLoading: true,
   error: null,
+  getProductById: (productId) => get().products.find(p => p.id === productId),
   fetchProducts: async () => {
     set({ isLoading: true, error: null });
     try {

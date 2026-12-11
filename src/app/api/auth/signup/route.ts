@@ -90,14 +90,28 @@ export async function POST(request: NextRequest) {
         }
 
         // Send appropriate email
+        let verificationSkipped = false;
         if (createdByAdmin) {
             await sendEmail({ request, email, emailType: 'ADMIN_CREATED', userId: savedUser._id, password: password });
         } else if (!isVerified) {
-            await sendEmail({ request, email, emailType: 'VERIFY', userId: savedUser._id });
+            const sent = await sendEmail({ request, email, emailType: 'VERIFY', userId: savedUser._id });
+            // If the verification email could not be delivered (e.g. no SMTP
+            // in a local/dev environment), auto-verify so the account is
+            // usable. In production a real inbox is required.
+            if (sent === null && process.env.NODE_ENV !== 'production') {
+                savedUser.isVerified = true;
+                await savedUser.save();
+                isVerified = true;
+                verificationSkipped = true;
+            }
         }
 
         return NextResponse.json({
-            message: createdByAdmin ? "User created successfully. A welcome email has been sent." : "User registered successfully. Please verify your email.",
+            message: createdByAdmin
+                ? "User created successfully. A welcome email has been sent."
+                : verificationSkipped
+                    ? "User registered successfully."
+                    : "User registered successfully. Please verify your email.",
             success: true,
             user: { id: savedUser._id, name: savedUser.name, email: savedUser.email, role: savedUser.role }
         }, { status: 201 });

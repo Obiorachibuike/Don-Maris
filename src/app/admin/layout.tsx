@@ -86,9 +86,8 @@ export default function AdminLayout({
                                   <Link href={item.href} passHref>
                                       <SidebarMenuButton 
                                         isActive={pathname === item.href} 
-                                        icon={<item.icon />}
-                                        
                                       >
+                                          <item.icon />
                                           {item.label}
                                       </SidebarMenuButton>
                                   </Link>
