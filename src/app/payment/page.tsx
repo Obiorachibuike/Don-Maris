@@ -78,7 +78,7 @@ export default function PaymentPage() {
             id: user?._id || `guest-${Date.now()}`,
             name: `${shippingDetails.customer.firstName} ${shippingDetails.customer.lastName}`.trim(),
             email: shippingDetails.customer.email,
-            avatar: user?.avatar || 'https://placehold.co/100x100.png',
+            avatar: user?.avatar || '/api/ph/100x100.png',
         };
 
         const orderDetails: Omit<Order, 'id'> = {
@@ -376,7 +376,7 @@ export default function PaymentPage() {
                                 {items.map(item => (
                                     <div key={item.id} className="flex justify-between items-center">
                                         <div className="flex items-center gap-3">
-                                            <Image src={item.product.images?.[0] || 'https://placehold.co/48x48.png'} alt={item.product.name} width={48} height={48} className="rounded-md" />
+                                            <Image src={item.product.images?.[0] || '/api/ph/48x48.png'} alt={item.product.name} width={48} height={48} className="rounded-md" />
                                             <div>
                                                 <p className="font-medium">{item.product.name}</p>
                                                 <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>

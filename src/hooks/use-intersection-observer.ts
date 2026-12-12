@@ -13,7 +13,9 @@ interface IntersectionObserverOptions {
 export function useIntersectionObserver(
   elementRef: RefObject<Element>,
   {
-    threshold = 0.1,
+    // 0 = reveal as soon as any part enters the viewport. Higher ratios
+    // never fire for elements taller than viewport/ratio (huge grids).
+    threshold = 0,
     root = null,
     rootMargin = '0%',
     triggerOnce = true,

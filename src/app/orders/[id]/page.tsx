@@ -122,7 +122,7 @@ export default function OrderDetailsPage() {
         const product = products.find(p => p.id === item.productId);
         return {
             ...item,
-            product: product || { name: 'Unknown Product', images: ['https://placehold.co/100x100.png'], price: 0 }
+            product: product || { name: 'Unknown Product', images: ['/api/ph/100x100.png'], price: 0 }
         };
     });
 
@@ -179,7 +179,7 @@ export default function OrderDetailsPage() {
                                     <TableRow key={item.productId}>
                                         <TableCell>
                                             <div className="flex items-center gap-3">
-                                                <Image src={item.product.images?.[0] || 'https://placehold.co/40x40.png'} alt={item.product.name} width={40} height={40} className="rounded-md object-contain" />
+                                                <Image src={item.product.images?.[0] || '/api/ph/40x40.png'} alt={item.product.name} width={40} height={40} className="rounded-md object-contain" />
                                                 <span className="font-medium">{item.product.name}</span>
                                             </div>
                                         </TableCell>

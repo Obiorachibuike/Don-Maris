@@ -174,7 +174,7 @@ export function Header() {
                         >
                           <Avatar>
                             <AvatarImage
-                              src={user.avatar || "https://placehold.co/100x100.png"}
+                              src={user.avatar || "/api/ph/100x100.png"}
                             />
                             <AvatarFallback>
                               {user.name.charAt(0)}

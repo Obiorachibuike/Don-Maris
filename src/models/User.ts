@@ -4,6 +4,12 @@ import mongoose from 'mongoose';
 import type { User as UserType } from '@/lib/types';
 
 const UserSchema = new mongoose.Schema<UserType>({
+  // String primary keys (e.g. seeded users like "USR001"). New users get a
+  // hex string so existing lookups keep working.
+  _id: {
+    type: String,
+    default: () => new mongoose.Types.ObjectId().toString(),
+  },
   name: {
     type: String,
     required: [true, 'Please provide your name.'],
@@ -60,7 +66,7 @@ const UserSchema = new mongoose.Schema<UserType>({
   },
   avatar: {
     type: String,
-    default: 'https://placehold.co/100x100.png'
+    default: '/api/ph/100x100.png'
   },
   ledgerBalance: {
       type: Number,

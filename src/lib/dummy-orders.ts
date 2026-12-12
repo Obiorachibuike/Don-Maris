@@ -5,7 +5,7 @@ import type { Order, DeliveryMethod, OrderPaymentStatus, PrintHistoryEntry } fro
 export const dummyOrders: Order[] = [
     {
         id: '123456',
-        customer: { id: 'CUST001', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: 'https://placehold.co/100x100.png' },
+        customer: { id: 'CUST001', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: '/api/ph/100x100.png' },
         shippingAddress: '123 Main St, Anytown, USA 12345',
         amount: 219.95,
         status: 'Fulfilled',
@@ -22,7 +22,7 @@ export const dummyOrders: Order[] = [
     },
     {
         id: '123457',
-        customer: { id: 'CUST002', name: 'Jackson Lee', email: 'jackson.lee@email.com', avatar: 'https://placehold.co/100x100.png' },
+        customer: { id: 'CUST002', name: 'Jackson Lee', email: 'jackson.lee@email.com', avatar: '/api/ph/100x100.png' },
         amount: 145.00,
         status: 'Processing',
         date: '2023-11-23',
@@ -38,7 +38,7 @@ export const dummyOrders: Order[] = [
     },
     {
         id: '123458',
-        customer: { id: 'CUST003', name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', avatar: 'https://placehold.co/100x100.png' },
+        customer: { id: 'CUST003', name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', avatar: '/api/ph/100x100.png' },
         amount: 92.48,
         status: 'Fulfilled',
         date: '2023-11-22',
@@ -56,7 +56,7 @@ export const dummyOrders: Order[] = [
     },
     {
         id: '123459',
-        customer: { id: 'CUST004', name: 'William Kim', email: 'william.kim@email.com', avatar: 'https://placehold.co/100x100.png' },
+        customer: { id: 'CUST004', name: 'William Kim', email: 'william.kim@email.com', avatar: '/api/ph/100x100.png' },
         amount: 24.99,
         status: 'Pending',
         date: '2023-11-22',
@@ -72,7 +72,7 @@ export const dummyOrders: Order[] = [
     },
      {
         id: '123460',
-        customer: { id: 'CUST005', name: 'Sophia Davis', email: 'sophia.davis@email.com', avatar: 'https://placehold.co/100x100.png' },
+        customer: { id: 'CUST005', name: 'Sophia Davis', email: 'sophia.davis@email.com', avatar: '/api/ph/100x100.png' },
         amount: 189.99,
         status: 'Fulfilled',
         date: '2023-11-21',
@@ -89,7 +89,7 @@ export const dummyOrders: Order[] = [
     // New orders for purchase history
     {
         id: '123500',
-        customer: { id: 'CUST001', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: 'https://placehold.co/100x100.png' },
+        customer: { id: 'CUST001', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: '/api/ph/100x100.png' },
         shippingAddress: '123 Main St, Anytown, USA 12345',
         amount: 299.99,
         status: 'Fulfilled',
@@ -103,7 +103,7 @@ export const dummyOrders: Order[] = [
     },
     {
         id: '123501',
-        customer: { id: 'CUST002', name: 'Jackson Lee', email: 'jackson.lee@email.com', avatar: 'https://placehold.co/100x100.png' },
+        customer: { id: 'CUST002', name: 'Jackson Lee', email: 'jackson.lee@email.com', avatar: '/api/ph/100x100.png' },
         shippingAddress: '456 Oak Ave, Anytown, USA 12345',
         amount: 45.98,
         status: 'Processing',
@@ -132,7 +132,7 @@ export const dummyOrders: Order[] = [
         
         return {
             id: orderId,
-            customer: { id: customerId, name: customerName, email: email, avatar: 'https://placehold.co/100x100.png' },
+            customer: { id: customerId, name: customerName, email: email, avatar: '/api/ph/100x100.png' },
             shippingAddress: `${100 + i} Supply St, Testville, USA 54321`,
             amount: amount,
             status: 'Processing' as 'Processing',

@@ -5,8 +5,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     serverActions: {},
-    allowedDevOrigins: ["https://6000-firebase-studio-1754788587016.cluster-cbeiita7rbe7iuwhvjs5zww2i4.cloudworkstations.dev"]
   },
+  // Dev-only origins allowed to talk to the dev server (HMR websockets,
+  // server actions, /_next assets). Hostnames, with subdomain wildcards.
+  allowedDevOrigins: [
+    "*.e2b.app",
+    "6000-firebase-studio-1754788587016.cluster-cbeiita7rbe7iuwhvjs5zww2i4.cloudworkstations.dev",
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -14,6 +19,10 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
+    // Local placeholder artwork (/api/ph/...) is served directly; other
+    // images still go through the optimizer.
+    loader: 'custom',
+    loaderFile: './image-loader.js',
     remotePatterns: [
       {
         protocol: 'https',

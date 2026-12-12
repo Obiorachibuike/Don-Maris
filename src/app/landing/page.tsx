@@ -22,21 +22,21 @@ export default function LandingPage() {
     {
       name: "Alex Maris",
       role: "Founder & CEO",
-      avatar: "https://placehold.co/200x200.png",
+      avatar: "/api/ph/200x200.png",
       bio: "Alex is the visionary behind Don Maris, driven by a passion for technology and a commitment to quality.",
       data_ai_hint: "founder portrait"
     },
     {
       name: "Jessica Lane",
       role: "Head of Product",
-      avatar: "https://placehold.co/200x200.png",
+      avatar: "/api/ph/200x200.png",
       bio: "Jessica meticulously curates our collection, ensuring every product meets our high standards for design and durability.",
       data_ai_hint: "woman portrait"
     },
     {
         name: "David Chen",
         role: "Lead Technician",
-        avatar: "https://placehold.co/200x200.png",
+        avatar: "/api/ph/200x200.png",
         bio: "With a decade of experience, David leads our repair parts division, sourcing only the best components for our customers.",
         data_ai_hint: "man portrait"
     }
@@ -48,7 +48,7 @@ export default function LandingPage() {
       <AnimatedSection>
         <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white">
           <Image
-            src="https://placehold.co/1600x900.png"
+            src="/api/ph/1600x900.png"
             alt="Stylish phone accessories on a modern background"
             fill
             className="object-cover"
